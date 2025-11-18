@@ -8,15 +8,15 @@ Additional utility methods countTrees and countFiresit erate through the entire 
 Rules Class
 
 The Rules class processes user interaction through the water-drop coordinates and applies the simulation rules that determine how water and fire behave. It stores the targeted coordinates, a reference to the Board, and a counter tracking extinguished fires.
-The \texttt{spreadWater} method retrieves the grid and evaluates how water propagates. Water cannot overwrite rock (#) or existing water (W). If the selected cell contains fire (F), it becomes water (W) and the counter increases. Water then spreads outward in four directions until blocked by rock or water. Any fire encountered becomes water and is counted.
-The \texttt{fireMarker} method scans the grid and replaces all remaining fire cells (F) with a temporary marker (P). This distinguishes old fires from new ones in the next cycle.
-The \texttt{fireSpreader} method simulates fire expansion. For each tree (T), the method checks for an adjacent temporary fire marker (P). If found, a random probability determines whether the tree ignites (75\% chance). After evaluation, all P markers are replaced with empty cells (.).
-The ordered cycle \texttt{spreadWater → fireMarker → fireSpreader} ensures clean updates without interference.
+The spreadWater method retrieves the grid and evaluates how water propagates. Water cannot overwrite rock (#) or existing water (W). If the selected cell contains fire (F), it becomes water (W) and the counter increases. Water then spreads outward in four directions until blocked by rock or water. Any fire encountered becomes water and is counted.
+The fireMarker method scans the grid and replaces all remaining fire cells (F) with a temporary marker (P). This distinguishes old fires from new ones in the next cycle.
+The fireSpreader method simulates fire expansion. For each tree (T), the method checks for an adjacent temporary fire marker (P). If found, a random probability determines whether the tree ignites (75% chance). After evaluation, all P markers are replaced with empty cells (.).
+The ordered cycle spreadWater → fireMarker → fireSpreader ensures clean updates without interference.
 
 MainForest Class
 
 The MainForest class manages the simulation flow and connects user input with board and rule mechanics. When the program starts, it creates a Board and populates it with random water, rocks, and trees, then converts some trees into fire.
-Inside the main loop, the grid is printed and the user provides row/column coordinates for water placement. After validation, a Rules object is created, and water spreading and counting is applied. Then \texttt{fireMarker} and \texttt{fireSpreader} simulate the next fire cycle.
+Inside the main loop, the grid is printed and the user provides row/column coordinates for water placement. After validation, a Rules object is created, and water spreading and counting is applied. Then fireMarker and fireSpreader simulate the next fire cycle.
 The loop continues while both trees and fires exist. If fires reach zero, the user wins. If all trees burn, the simulation ends with a loss.
 MainForest acts as the controller that synchronizes user actions, rule processing, and stopping conditions.
 
